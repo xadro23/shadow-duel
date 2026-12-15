@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <meta name="description" content="A hidden-move strategy duel powered by Zama FHEVM.">
+  <link rel="stylesheet" href="./style.css">
+  <title>Shadow Duel</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="Shadow Duel home"><span class="brand-mark" aria-hidden="true">◈</span> SHADOW<span>DUEL</span></a>
+      <nav aria-label="Game modes">
+        <button class="tab" id="practice-tab" aria-pressed="true">Practice</button>
+        <button class="tab" id="sepolia-tab" aria-pressed="false">Sepolia</button>
+      </nav>
+      <button id="wallet" class="outline wallet" type="button">Connect wallet</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="arena" aria-labelledby="title">
+      <div class="arena-copy"><p class="eyebrow">THE VEILED ARENA</p><h1 id="title">Shadow <em>Duel</em></h1><p id="arena-description">Five rounds. One trap. Read your rival before they read you.</p></div>
+      <div class="arena-bottom"><span id="arena-mode" class="tag">Practice mode</span><span class="protocol"><span aria-hidden="true">◆</span> Zama FHEVM</span></div>
+    </section>
+    <section id="lobby" class="panel lobby" hidden aria-labelledby="lobby-heading">
+      <div><h2 id="lobby-heading">Play on Sepolia</h2><p id="lobby-copy"></p></div>
+      <div class="actions"><form id="create-form"><label for="invitee" class="visually-hidden">Opponent address (optional)</label><input id="invitee" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Opponent 0x… (optional)"><button id="create" class="primary" type="submit">Create duel</button></form><form id="join-form"><label for="duel-id" class="visually-hidden">Duel number</label><input id="duel-id" inputmode="numeric" pattern="[0-9]+" placeholder="Duel number" required><button class="outline" type="submit">Open duel</button></form></div>
+      <p id="contract-meta" class="muted"></p>
+    </section>
+    <section id="deploy-panel" class="panel lobby" hidden aria-labelledby="deploy-heading">
+      <div><h2 id="deploy-heading">Deploy Shadow Duel</h2><p>Approve a contract creation transaction with your Sepolia wallet. Transaction value is 0 ETH plus Sepolia network gas.</p></div>
+      <div class="actions"><button class="primary" id="deploy">Deploy on Sepolia</button><a id="tx-link" hidden target="_blank" rel="noopener noreferrer">View deployment transaction</a><a id="game-link" hidden>Open deployed game</a></div>
+    </section>
+    <section id="duel" aria-labelledby="round-title">
+      <div class="scoreboard panel">
+        <div class="player"><span class="sigil blue" aria-hidden="true">◈</span><div><span class="player-title" id="host-name">You</span><span id="host-state" class="muted">Ready</span></div><strong id="host-score">0</strong></div>
+        <div class="round-overview" aria-label="Round history" id="round-track"></div>
+        <div class="player opponent"><strong id="guest-score">0</strong><div><span class="player-title" id="guest-name">Sparring rival</span><span id="guest-state" class="muted">Ready</span></div><span class="sigil red" aria-hidden="true">◈</span></div>
+      </div>
+      <div class="playhead"><div><p class="eyebrow" id="round-label">ROUND 1 / 5</p><h2 id="round-title">Choose your move</h2></div><span id="bonus-label" class="rule-tag">Round 3 · double points</span></div>
+      <div id="move-list" class="moves" role="group" aria-label="Choose a move">
+        <button class="move strike" type="button" data-move="0" aria-pressed="false"><span class="move-icon" aria-hidden="true">⚔</span><strong>Strike</strong><span>Defeats Guard</span></button>
+        <button class="move guard" type="button" data-move="1" aria-pressed="false"><span class="move-icon" aria-hidden="true">⬡</span><strong>Guard</strong><span>Defeats Trap</span></button>
+        <button class="move trap" type="button" data-move="2" aria-pressed="false"><span class="move-icon" aria-hidden="true">◇</span><strong>Trap</strong><span id="trap-caption">Defeats Strike · once per duel</span></button>
+      </div>
+      <div class="control-row">
+        <p id="play-help" class="muted">Learn the rules against a practice rival. No wallet needed.</p>
+        <div class="actions"><button class="outline" id="copy" hidden>Copy invite</button><button class="outline" id="cancel" hidden>Cancel lobby</button><button id="main-action" type="button" class="primary" disabled>Lock move</button></div>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    <details class="rules"><summary>How to play</summary><p>Strike beats Guard. Guard beats Trap. Trap beats Strike and can be used once per duel. Matching moves draw. Round 3 is worth two points, and the highest score after five rounds wins.</p><p>On Sepolia both players lock an encrypted move. Once both have locked, anyone with a Sepolia wallet can publish the verified round result. The move itself stays encrypted. Each round gives you 15 minutes to lock. If only one player locks in time, that player can win by timeout.</p></details>
+  </main>
+  <p class="shell disclaimer">This project is not audited, endorsed or operated by Zama. Use at your own risk.</p>
+  <footer class="shell footer"><span>SHADOW DUEL</span><a href="https://docs.zama.org/protocol" target="_blank" rel="noopener noreferrer">Zama Protocol documentation</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

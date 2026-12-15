@@ -1,139 +1,42 @@
-# Shadow Duel — Encrypted Strategy Game
+# Shadow Duel
 
-**A two-player strategy game where your move stays secret, even on a public blockchain.**
+Shadow Duel is a five-round, two-player strategy game. Each player locks an encrypted Strike, Guard, or Trap. Zama FHEVM resolves the matchup while both moves are encrypted, and the contract verifies the Zama KMS proof before assigning points. Each player has one Trap per duel. Round three is worth double.
 
-Shadow Duel is built on [Zama's FHEVM](https://docs.zama.org/protocol) for the
-Zama Developer Program Mainnet Season 5 — Confidential Gaming.
-Each round, both players secretly choose **Attack**, **Defense**, or **Trap**.
-Moves are encrypted in the browser and stored on-chain as ciphertext; the smart
-contract computes the round winner directly on the encrypted values.
-Only the round result ever becomes public — the moves themselves are never revealed.
+This project is not audited, endorsed or operated by Zama. Use at your own risk.
 
-🎮 **Live demo:** https://xadro23.github.io/shadow-duel/
-📜 **Contract (Ethereum Sepolia):** deployment in progress — address will be added here
+## Play
 
-## How to play
+Open the [public practice demo](https://shadow-duel-zama.anzceelalldex.chatgpt.site/).
 
-1. Player 1 creates a duel and shares the duel ID.
-2. Player 2 joins the duel.
-3. Each round, both players secretly pick one move:
-   - ⚔️ **Attack** beats 🪤 **Trap**
-   - 🪤 **Trap** beats 🛡️ **Defense**
-   - 🛡️ **Defense** beats ⚔️ **Attack**
-   - Same move = draw, replay the round.
-4. When both encrypted moves are in, anyone can trigger round resolution.
-   The contract computes the outcome under encryption; only the outcome
-   (draw / player 1 / player 2) is decrypted, with a cryptographic proof.
-5. First player to win **3 rounds** wins the match.
+- **Practice** runs a deterministic sparring rival in your browser. It uses the same matchup and scoring rules and shows both choices after every round.
+- **Sepolia** uses two wallets and the deployed game. Create an open duel or enter an opponent's public address to reserve their seat. Share the invite. Both players choose and approve **Encrypt & lock**. The first proof may take about a minute while the SDK loads the Zama public parameters. Once both lock, anyone can request and post the verified result with **Reveal round**. Repeat through round five.
+- Strike beats Guard. Guard beats Trap. Trap beats Strike. Identical valid moves draw. A repeated Trap or invalid move forfeits the round against a valid move. The higher score after five rounds wins.
+- Each round allows 15 minutes to lock a choice. If one player locks and the other misses the deadline, use **Settle timeout** to award the duel to the player who locked. If neither locks, anyone can close the abandoned duel.
 
-You can see *that* your opponent submitted a move. You can never see *what*.
+## Development
 
-## Why FHE? What is secret, what is public
+Use a cloud environment with Node.js 22.23.4+ and npm 10+. The contract setup is based on Zama's [FHEVM Hardhat 3 template](https://github.com/zama-ai/fhevm-hardhat-template/tree/81cf5b61136a2106a45383da0f5f15bf26889a9e). The frontend uses Zama's `@fhevm/sdk`, viem and esbuild.
 
-A strategy game breaks on a transparent blockchain: if moves are submitted in
-plaintext, the second player (or anyone watching the mempool) sees the first
-move and simply plays the counter. The classic workaround, commit–reveal, adds
-extra rounds and stalls if a player refuses to reveal.
-
-Shadow Duel removes the reveal entirely using Fully Homomorphic Encryption (FHE):
-
-| Secret (encrypted forever) | Public (on-chain, verifiable) |
-|---|---|
-| Each player's move, every round | Duel existence, player addresses |
-| — | That a move was submitted, and when |
-| — | Round outcome (draw / P1 / P2), with decryption proof |
-| — | Scores, round number, match winner |
-
-- Moves are `euint8` ciphertexts. The contract validates and compares them
-  with FHE operations — there is no plaintext move on-chain at any point,
-  before or after the round.
-- Access control (ACL) grants decryption rights on a move only to the contract
-  itself and the player who submitted it. The opponent gets no access.
-- Only the computed outcome handle is made publicly decryptable. Finalizing a
-  round requires presenting the outcome together with its decryption proof,
-  which the contract verifies (`FHE.checkSignatures`) before updating scores —
-  so nobody can fake a result.
-- There is no randomness and no trusted server: the outcome is a deterministic
-  function of the two encrypted moves, computed on-chain and verifiable by anyone.
-
-If the moves were public, the game would not exist. Confidentiality is not a
-feature added on top — it is the game mechanic.
-
-## Architecture
-
-```
-Browser (React + Vite + ethers v6)
-  │  encrypt move with Zama relayer SDK (@zama-fhe/relayer-sdk)
-  ▼
-ShadowDuel.sol  (@fhevm/solidity, Ethereum Sepolia, chain ID 11155111)
-  createDuel()            → player 1 opens a duel
-  joinDuel(duelId)        → player 2 joins
-  submitMove(duelId, encryptedMove, proof)
-                          → FHE.fromExternal, move validated (≤ 2) under encryption,
-                            ACL: contract + submitting player only
-  resolveRound(duelId)    → outcome computed with FHE ops on ciphertext,
-                            outcome made publicly decryptable
-  finalizeRound(duelId, outcome, decryptionProof)
-                          → proof verified on-chain, scores updated,
-                            next round or match winner at 3 round wins
-  getDuel / getOutcomeHandle / hasSubmitted / duelCount   (views)
+```sh
+npm ci --ignore-scripts
+npm test
+npm run test:ui
+npm run compile
+npm run build:web
 ```
 
-Repository layout:
+Serve `dist/` over HTTP for local Practice or HTTPS for wallet use. Keep all generated JS chunks together. If you already have a deployment that matches the build, set `SHADOW_DUEL_SEPOLIA_ADDRESS` to the public contract address when running `npm run build:web`. Alternatively use `?contract=0x…` on the app URL.
 
-```
-contract/    Hardhat + @fhevm/solidity — ShadowDuel.sol, tests, deploy scripts
-frontend/    React + Vite + ethers v6 + @zama-fhe/relayer-sdk
-```
+## Deploy and verify on Sepolia
 
-## Run it locally
+1. Open the hosted frontend with `?deploy=1` in a browser with an injected Ethereum wallet. On mobile use the wallet's built-in browser.
+2. Connect your wallet and switch to **Sepolia**. Select **Deploy on Sepolia** and approve the contract creation. Transaction value is **0 Sepolia ETH** plus testnet gas. Shadow Duel has no deposit, entry fee or mainnet deployment.
+3. After confirmation, open the generated game link. Keep the public transaction hash and contract address for source verification.
+4. Check the published source matches the optimized build with the verification command below. It uses Sourcify and the exact Standard JSON input from Hardhat. It requires public addresses and a public transaction hash.
 
-Prerequisites: Node.js ≥ 22, npm ≥ 10, a browser wallet (e.g. MetaMask),
-and Sepolia test ETH for deployment / playing on testnet.
-
-### Contract
-
-```bash
-cd contract
-npm install
-npm run compile     # hardhat build
-npm test            # hardhat test
+```sh
+npm run compile
+npm run verify:sepolia -- <contract-address> <creation-transaction-hash>
 ```
 
-Deploy to Sepolia (set your deployer key / RPC in the Hardhat config or `.env`
-as described in `contract/` — never commit a private key):
-
-```bash
-npm run deploy:sepolia
-```
-
-<!-- [VERIFY sebelum publish: pastikan ignition module yang di-deploy adalah ShadowDuel,
-     bukan FHECounter bawaan template, dan sesuaikan perintah di atas bila berubah.] -->
-
-Deployed contract (Sepolia): deployment in progress — address will be added here
-Explorer: https://sepolia.etherscan.io
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev         # local dev server
-npm run build       # production build
-```
-
-Set the deployed contract address and chain (Sepolia, 11155111) in
-`frontend/src/config.ts`, then open the app, connect your wallet, create a
-duel, and share the duel ID with your opponent. To try a full match solo,
-open a second browser profile with a second wallet as player 2.
-
-## Built with
-
-- [Zama Protocol / FHEVM](https://docs.zama.org/protocol) — `@fhevm/solidity`, `@zama-fhe/relayer-sdk`
-- Hardhat, Solidity, React, Vite, ethers v6
-- Ethereum Sepolia testnet
-
-## License
-
-BSD-3-Clause-Clear — see [LICENSE](LICENSE).
-<!-- [VERIFY: samakan dengan file LICENSE final di repo; template Hardhat FHEVM memakai BSD-3-Clause-Clear.] -->
+See [architecture](docs/ARCHITECTURE.md), [test results](docs/TEST-RESULTS.md), [release checklist and form](docs/SUBMISSION.md), [pitch script](docs/PITCH.md), and [X thread draft](docs/X-THREAD.md).
