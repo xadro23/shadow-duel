@@ -137,17 +137,21 @@ export default function App() {
   return (
     <div className="page">
       <div className="bg-glow" aria-hidden />
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden>
-            <svg width="30" height="30" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141a33" /><path d="M14 50 L44 14 l6 6 L20 50 z" fill="#f5c542" /><path d="M50 50 L20 14 l-6 6 L44 50 z" fill="#8b7cf6" opacity=".85" /></svg>
-          </span>
-          <div>
-            <h1>Shadow Duel</h1>
-            <p>Encrypted strategy on Zama FHEVM · Sepolia</p>
+      <header className="hero">
+        <img className="hero-img" src="./hero-arena.webp" alt="" aria-hidden />
+        <div className="hero-shade" aria-hidden />
+        <div className="hero-content">
+          <p className="hero-eyebrow">The Veiled Arena · Zama FHEVM</p>
+          <h1 className="hero-title">Shadow <span>Duel</span></h1>
+          <p className="hero-sub">
+            Encrypted strategy on Zama FHEVM — your move stays secret, even on-chain.
+          </p>
+          <div className="hero-badges">
+            <span className="hero-badge">Ethereum Sepolia</span>
+            <span className="hero-badge">First to {WIN_TARGET} round wins</span>
+            <span className="hero-badge">Moves never revealed</span>
           </div>
-        </div>
-        <div className="mode-switch" role="tablist" aria-label="Game mode">
+          <div className="mode-switch" role="tablist" aria-label="Game mode">
           <button
             role="tab"
             aria-selected={mode === 'onchain'}
@@ -164,6 +168,7 @@ export default function App() {
           >
             Practice vs bot
           </button>
+          </div>
         </div>
       </header>
 

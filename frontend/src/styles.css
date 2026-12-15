@@ -343,3 +343,110 @@ footer a { color: var(--cyan); }
   .mode-switch button { flex: 1; }
   .btn-big { width: 100%; }
 }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(139, 124, 246, 0.4);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 42px -12px rgba(139, 124, 246, 0.55);
+  animation: rise 0.55s ease both;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 38%;
+}
+.hero-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 10, 22, 0.18), rgba(7, 10, 22, 0.55) 58%, rgba(7, 10, 22, 0.92)),
+    radial-gradient(560px 300px at 50% 42%, rgba(7, 10, 22, 0.42), transparent 72%);
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  padding: clamp(44px, 9vw, 84px) 20px 26px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero-eyebrow {
+  margin: 0; letter-spacing: 4px; text-transform: uppercase;
+  font-size: 12px; font-weight: 700; color: var(--gold);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+.hero-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(46px, 10vw, 84px);
+  line-height: 1.02; letter-spacing: 1px; color: #fff;
+  text-shadow: 0 6px 34px rgba(0, 0, 0, 0.85);
+}
+.hero-title span {
+  background: linear-gradient(92deg, #c9b8ff, var(--violet) 55%, var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(139, 124, 246, 0.45));
+}
+.hero-sub {
+  margin: 0; max-width: 560px; font-size: clamp(15px, 2.6vw, 18px);
+  color: #dfe4ff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+.hero-badge {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
+  color: #eef0ff; background: rgba(10, 13, 30, 0.66);
+  border: 1px solid rgba(201, 184, 255, 0.45);
+  border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px);
+}
+.hero .mode-switch {
+  margin-top: 12px;
+  background: rgba(8, 11, 26, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- visual polish ---------- */
+.card-panel {
+  background: linear-gradient(165deg, rgba(28, 35, 68, 0.82), rgba(15, 19, 40, 0.78));
+  border-color: rgba(139, 124, 246, 0.34);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.card-panel h2 { letter-spacing: 0.3px; }
+.btn-primary {
+  background: linear-gradient(92deg, #9a86ff, #6d5df0 55%, #4a6cf7);
+  box-shadow: 0 10px 28px rgba(109, 93, 240, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: 0 14px 36px rgba(109, 93, 240, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.btn:hover:not(:disabled) { border-color: rgba(201, 184, 255, 0.6); }
+.scoreboard {
+  background:
+    radial-gradient(320px 140px at 12% 0%, rgba(245, 197, 66, 0.14), transparent 70%),
+    radial-gradient(320px 140px at 88% 0%, rgba(139, 124, 246, 0.18), transparent 70%),
+    linear-gradient(120deg, rgba(245, 197, 66, 0.06), rgba(139, 124, 246, 0.1));
+  border-color: rgba(201, 184, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+.score-num { text-shadow: 0 4px 22px rgba(139, 124, 246, 0.5); }
+.vs { font-size: 20px; text-shadow: 0 0 18px rgba(245, 197, 66, 0.65); }
+.move-card {
+  background:
+    radial-gradient(220px 150px at 50% -10%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.move-card:hover:not(:disabled) {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px -6px var(--accent);
+}
+.move-card svg { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 65%, transparent)); }
+.lobby-box {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.arena-slot { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+
+@media (max-width: 640px) {
+  .hero-content { padding: 40px 14px 20px; }
+  .hero .mode-switch { width: 100%; }
+  .hero .mode-switch button { flex: 1; }
+}
