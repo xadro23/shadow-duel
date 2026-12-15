@@ -9,8 +9,9 @@
  * └──────────────────────────────────────────────────────────────────────┘
  */
 
-// TODO: replace with the deployed ShadowDuel address on Sepolia.
-export const CONTRACT_ADDRESS = '0xadb3a8dbeb0feea7a99b56572d36d8092515b55d';
+// Deployed ShadowDuel address on Sepolia (EIP-55 checksummed — the Zama
+// relayer SDK rejects non-checksummed addresses in createEncryptedInput).
+export const CONTRACT_ADDRESS = '0xaDb3a8dBeb0FeeA7a99B56572d36d8092515b55d';
 
 export const CHAIN_ID = 11155111; // Ethereum Sepolia
 export const CHAIN_ID_HEX = '0xaa36a7'; // 11155111 in hex, for wallet_switchEthereumChain
