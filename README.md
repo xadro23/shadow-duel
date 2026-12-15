@@ -1,3 +1,8 @@
+<!-- DRAFT README untuk repo GitHub Shadow Duel. Ganti semua [PLACEHOLDER] sebelum publish.
+     Catatan internal (hapus sebelum publish): script deploy di contract/package.json saat ini masih
+     menunjuk ignition/modules/FHECounter.ts (bawaan template) — sesuaikan ke modul ShadowDuel
+     dan verifikasi perintah deploy final sebelum README ini dipublish. -->
+
 # Shadow Duel — Encrypted Strategy Game
 
 **A two-player strategy game where your move stays secret, even on a public blockchain.**
@@ -10,7 +15,7 @@ contract computes the round winner directly on the encrypted values.
 Only the round result ever becomes public — the moves themselves are never revealed.
 
 🎮 **Live demo:** https://xadro23.github.io/shadow-duel/
-📜 **Contract (Ethereum Sepolia):** deployment in progress — address will be added here
+📜 **Contract (Ethereum Sepolia):** `0xadb3a8dbeb0feea7a99b56572d36d8092515b55d`
 
 ## How to play
 
@@ -104,14 +109,12 @@ Deploy to Sepolia (set your deployer key / RPC in the Hardhat config or `.env`
 as described in `contract/` — never commit a private key):
 
 ```bash
-npm run deploy:sepolia
+npx hardhat ignition deploy --network sepolia ignition/modules/ShadowDuel.ts
 ```
 
-<!-- [VERIFY sebelum publish: pastikan ignition module yang di-deploy adalah ShadowDuel,
-     bukan FHECounter bawaan template, dan sesuaikan perintah di atas bila berubah.] -->
 
-Deployed contract (Sepolia): deployment in progress — address will be added here
-Explorer: https://sepolia.etherscan.io
+Deployed contract (Sepolia): `0xadb3a8dbeb0feea7a99b56572d36d8092515b55d`
+Explorer: https://sepolia.etherscan.io/address/0xadb3a8dbeb0feea7a99b56572d36d8092515b55d
 
 ### Frontend
 
@@ -136,4 +139,3 @@ open a second browser profile with a second wallet as player 2.
 ## License
 
 BSD-3-Clause-Clear — see [LICENSE](LICENSE).
-<!-- [VERIFY: samakan dengan file LICENSE final di repo; template Hardhat FHEVM memakai BSD-3-Clause-Clear.] -->

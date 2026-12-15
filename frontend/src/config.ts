@@ -10,7 +10,7 @@
  */
 
 // TODO: replace with the deployed ShadowDuel address on Sepolia.
-export const CONTRACT_ADDRESS = '0x0000000000000000000000000000000000000000';
+export const CONTRACT_ADDRESS = '0xadb3a8dbeb0feea7a99b56572d36d8092515b55d';
 
 export const CHAIN_ID = 11155111; // Ethereum Sepolia
 export const CHAIN_ID_HEX = '0xaa36a7'; // 11155111 in hex, for wallet_switchEthereumChain
@@ -46,4 +46,4 @@ export const RELAYER_CONFIG = {
 /** True once a real (non-placeholder) contract address is configured. */
 export const IS_CONTRACT_CONFIGURED =
   /^0x[0-9a-fA-F]{40}$/.test(CONTRACT_ADDRESS) &&
-  CONTRACT_ADDRESS.toLowerCase() !== '0x0000000000000000000000000000000000000000';
+  CONTRACT_ADDRESS.toLowerCase() !== '0xadb3a8dbeb0feea7a99b56572d36d8092515b55d';

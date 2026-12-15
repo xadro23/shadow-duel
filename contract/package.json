@@ -34,7 +34,7 @@
     "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo",
     "compile": "hardhat build",
     "deploy:localhost": "hardhat ignition deploy --network localhost ignition/modules/FHECounter.ts",
-    "deploy:sepolia": "hardhat ignition deploy --network sepolia ignition/modules/FHECounter.ts",
+    "deploy:sepolia": "hardhat ignition deploy --network sepolia ignition/modules/ShadowDuel.ts",
     "lint": "npm run lint:ts && npm run prettier:check",
     "lint:ts": "eslint .",
     "prettier:check": "prettier --check \"**/*.{js,json,md,ts,yml}\"",
