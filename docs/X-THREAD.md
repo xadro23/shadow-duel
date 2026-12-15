@@ -1,6 +1,6 @@
 # X thread draft
 
-Publish after the live Sepolia flow is verified. Attach the human-recorded pitch to the first post if you use X for the video field. Use the public game link below.
+The Sepolia duel has been verified. Attach the human-recorded pitch to the first post if you use X for the video field. Use the public game link below.
 
 ## Post 1
 

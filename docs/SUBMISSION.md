@@ -29,7 +29,7 @@ Deadline **15 December 2026 at 18.59 WIB**. Zama lists 14 December at 23.59 Anyw
 - [x] Documentation and local test suite.
 - [x] Public repository URL.
 - [x] [Sepolia deployment receipt](https://sepolia.etherscan.io/tx/0xb9384277bea33714024fe7ec716bd9ecc4e36367496602ba6827ed8c61aac589) and [exact source verification](https://repo.sourcify.dev/11155111/0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC).
-- [ ] A completed two-wallet Sepolia duel with a verified round and recorded transaction hashes.
+- [x] [Completed two-wallet duel on Sepolia](https://shadow-duel-zama.anzceelalldex.chatgpt.site/?contract=0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC&duel=1). All five results and the 1–3 final score are recorded on-chain.
 - [x] Public browser demo.
 - [x] Sepolia address configured for judges.
 - [ ] Human-recorded pitch, up to three minutes, and published URL.
@@ -42,7 +42,7 @@ Contract `0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC`. The receipt confirms bloc
 
 ## Expenses
 
-No purchased tokens or credit, no paid hosting, and no mainnet spend. Local tests and Practice use no network gas. The deployment and gameplay specify zero ETH transfer value. The deployment used **0.0000119359673754 Sepolia ETH** in testnet gas. Gameplay incurs separate Sepolia testnet gas. Real-money costs remain **Rp0**. There is no in-game stake or entry fee.
+No purchased tokens or credit, no paid hosting, and no mainnet spend. Local tests and Practice use no network gas. The deployment and gameplay specify zero ETH transfer value. The deployment used **0.0000119359673754 Sepolia ETH** in testnet gas. Duel #1 used **0.000013180905838917 Sepolia ETH** in gameplay gas, bringing the deployment and verified duel to **0.000025116873214317 Sepolia ETH**. Real-money costs remain **Rp0**. There is no in-game stake or entry fee.
 
 ## Official references
 

@@ -18,6 +18,7 @@ Open the [public demo](https://shadow-duel-zama.anzceelalldex.chatgpt.site/). It
 - Contract `0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC`
 - [Deployment transaction](https://sepolia.etherscan.io/tx/0xb9384277bea33714024fe7ec716bd9ecc4e36367496602ba6827ed8c61aac589) confirmed at block `12340845` on 15 December 2026 at 12:39:12 WIB.
 - [Source verification](https://repo.sourcify.dev/11155111/0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC) returned an exact match for both creation and runtime bytecode.
+- [Completed Sepolia duel #1](https://shadow-duel-zama.anzceelalldex.chatgpt.site/?contract=0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC&duel=1) ran all five rounds and ended 1–3 (host–guest). [Transaction evidence](docs/TEST-RESULTS.md#live-sepolia-evidence).
 
 ## Development
 
