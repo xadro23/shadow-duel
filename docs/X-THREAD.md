@@ -1,6 +1,6 @@
 # X thread draft
 
-Publish after the live Sepolia flow is verified. Attach the human-recorded pitch to the first post if you use X for the video field. Replace `[DEMO URL]` with the public game link configured for Sepolia before posting.
+Publish after the live Sepolia flow is verified. Attach the human-recorded pitch to the first post if you use X for the video field. Use the public game link below.
 
 ## Post 1
 
@@ -18,5 +18,5 @@ On Sepolia, your browser encrypts the move before sending it. Zama FHEVM checks 
 
 Choose Practice to learn the rules, or open Sepolia and send an invite to a second wallet. The game has no entry fee or stake.
 
-Play [DEMO URL]
+Play https://shadow-duel-zama.anzceelalldex.chatgpt.site/
 Code https://github.com/xadro23/shadow-duel/tree/work-mvp

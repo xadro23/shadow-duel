@@ -6,12 +6,18 @@ This project is not audited, endorsed or operated by Zama. Use at your own risk.
 
 ## Play
 
-Open the [public practice demo](https://shadow-duel-zama.anzceelalldex.chatgpt.site/).
+Open the [public demo](https://shadow-duel-zama.anzceelalldex.chatgpt.site/). It opens the deployed Sepolia game. Switch to **Practice** for a wallet-free match.
 
 - **Practice** runs a deterministic sparring rival in your browser. It uses the same matchup and scoring rules and shows both choices after every round.
 - **Sepolia** uses two wallets and the deployed game. Create an open duel or enter an opponent's public address to reserve their seat. Share the invite. Both players choose and approve **Encrypt & lock**. The first proof may take about a minute while the SDK loads the Zama public parameters. Once both lock, anyone can request and post the verified result with **Reveal round**. Repeat through round five.
 - Strike beats Guard. Guard beats Trap. Trap beats Strike. Identical valid moves draw. A repeated Trap or invalid move forfeits the round against a valid move. The higher score after five rounds wins.
 - Each round allows 15 minutes to lock a choice. If one player locks and the other misses the deadline, use **Settle timeout** to award the duel to the player who locked. If neither locks, anyone can close the abandoned duel.
+
+## Sepolia deployment
+
+- Contract `0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC`
+- [Deployment transaction](https://sepolia.etherscan.io/tx/0xb9384277bea33714024fe7ec716bd9ecc4e36367496602ba6827ed8c61aac589) confirmed at block `12340845` on 15 December 2026 at 12:39:12 WIB.
+- [Source verification](https://repo.sourcify.dev/11155111/0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC) returned an exact match for both creation and runtime bytecode.
 
 ## Development
 
@@ -25,7 +31,7 @@ npm run compile
 npm run build:web
 ```
 
-Serve `dist/` over HTTP for local Practice or HTTPS for wallet use. Keep all generated JS chunks together. If you already have a deployment that matches the build, set `SHADOW_DUEL_SEPOLIA_ADDRESS` to the public contract address when running `npm run build:web`. Alternatively use `?contract=0x…` on the app URL.
+Serve `dist/` over HTTP for local Practice or HTTPS for wallet use. Keep all generated JS chunks together. The build loads the verified Sepolia address from `web/deployment.json`. For another deployment that matches the build, set `SHADOW_DUEL_SEPOLIA_ADDRESS` when running `npm run build:web`, or use `?contract=0x…` on the app URL.
 
 ## Deploy and verify on Sepolia
 

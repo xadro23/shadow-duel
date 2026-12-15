@@ -13,7 +13,7 @@ Deadline **15 December 2026 at 18.59 WIB**. Zama lists 14 December at 23.59 Anyw
 | Description | Two-player strategy on Sepolia. Encrypted Strike, Guard and Trap moves resolve via Zama FHEVM, with a one-use Trap and double-point round. |
 | Link to smart contract code base | https://github.com/xadro23/shadow-duel/tree/work-mvp |
 | Link to frontend code base | https://github.com/xadro23/shadow-duel/tree/work-mvp |
-| Demo website | [Public demo](https://shadow-duel-zama.anzceelalldex.chatgpt.site/) is live in Practice mode. Use the same site URL with its Sepolia contract configured before submission. |
+| Demo website | [Public demo](https://shadow-duel-zama.anzceelalldex.chatgpt.site/) opens the live Sepolia game. Practice is available in the mode selector. |
 | Video pitch | Paste your real-person video URL, up to 3 minutes. X preferred. YouTube and Loom are also accepted. |
 | Link to X post | Paste the public thread or post URL. Include `@zama` and `#ZamaDeveloperProgram`. |
 | Feedback on the Zama Protocol | Optional. Draft after a live test so it reflects your experience. |
@@ -28,17 +28,21 @@ Deadline **15 December 2026 at 18.59 WIB**. Zama lists 14 December at 23.59 Anyw
 - [x] Responsive frontend, plus a wallet-free practice mode.
 - [x] Documentation and local test suite.
 - [x] Public repository URL.
-- [ ] Sepolia deployment receipt and matching source verification.
+- [x] [Sepolia deployment receipt](https://sepolia.etherscan.io/tx/0xb9384277bea33714024fe7ec716bd9ecc4e36367496602ba6827ed8c61aac589) and [exact source verification](https://repo.sourcify.dev/11155111/0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC).
 - [ ] A completed two-wallet Sepolia duel with a verified round and recorded transaction hashes.
 - [x] Public browser demo.
-- [ ] Sepolia address configured for judges.
+- [x] Sepolia address configured for judges.
 - [ ] Human-recorded pitch, up to three minutes, and published URL.
 - [ ] Published X post or thread with required tag and hashtag.
 - [ ] User approval to submit.
 
+## Sepolia deployment
+
+Contract `0x5e92305E0aa523971Dedbc1d1e9977016C6cD6eC`. The receipt confirms block `12340845`, zero ETH transfer, and a network fee of `0.0000119359673754` Sepolia ETH.
+
 ## Expenses
 
-No purchased tokens or credit, no paid hosting, and no mainnet spend. Local tests and Practice use no network gas. The deployment and gameplay specify zero ETH transfer value. Sepolia gas has a separate testnet cost visible in the wallet; The 15 December Sepolia RPC estimate was about **0.00001220 Sepolia ETH** for deployment at the returned gas price. The wallet supplies the actual fee estimate at approval. Record actual gas from receipts after signing. There is no in-game stake or entry fee.
+No purchased tokens or credit, no paid hosting, and no mainnet spend. Local tests and Practice use no network gas. The deployment and gameplay specify zero ETH transfer value. The deployment used **0.0000119359673754 Sepolia ETH** in testnet gas. Gameplay incurs separate Sepolia testnet gas. Real-money costs remain **Rp0**. There is no in-game stake or entry fee.
 
 ## Official references
 

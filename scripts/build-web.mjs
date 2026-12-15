@@ -4,7 +4,8 @@ import { getAddress } from 'viem';
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-const contract = process.env.SHADOW_DUEL_SEPOLIA_ADDRESS;
+const deployment = JSON.parse(await readFile('web/deployment.json', 'utf8'));
+const contract = process.env.SHADOW_DUEL_SEPOLIA_ADDRESS ?? deployment.address;
 let html = await readFile('web/index.html', 'utf8');
 if (contract) {
   await writeFile('dist/config.js', `window.SHADOW_DUEL_CONTRACT = '${getAddress(contract)}';\n`);
