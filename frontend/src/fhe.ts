@@ -15,6 +15,8 @@
  * encrypts a move or decrypts an outcome on-chain.
  */
 
+import { getAddress } from 'ethers';
+
 type FhevmInstance = {
   createEncryptedInput: (
     contractAddress: string,
@@ -53,8 +55,9 @@ export async function encryptMove(
   move: number,
 ): Promise<{ handle: Uint8Array; inputProof: Uint8Array }> {
   const instance = await getFheInstance();
+  // The relayer SDK requires EIP-55 checksummed addresses for both args.
   const encrypted = await instance
-    .createEncryptedInput(contractAddress, userAddress)
+    .createEncryptedInput(getAddress(contractAddress), getAddress(userAddress))
     .add8(move)
     .encrypt();
   return { handle: encrypted.handles[0], inputProof: encrypted.inputProof };
