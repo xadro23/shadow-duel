@@ -46,4 +46,4 @@ export const RELAYER_CONFIG = {
 /** True once a real (non-placeholder) contract address is configured. */
 export const IS_CONTRACT_CONFIGURED =
   /^0x[0-9a-fA-F]{40}$/.test(CONTRACT_ADDRESS) &&
-  CONTRACT_ADDRESS.toLowerCase() !== '0xadb3a8dbeb0feea7a99b56572d36d8092515b55d';
+  CONTRACT_ADDRESS.toLowerCase() !== '0x0000000000000000000000000000000000000000';
